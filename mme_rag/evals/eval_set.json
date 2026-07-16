@@ -1,0 +1,85 @@
+[
+  {
+    "id": "eval_01_exact_fee",
+    "question": "What are the annual fees at Terai Technical University?",
+    "expected_answered": true,
+    "expected_citations_any": ["C009"],
+    "required_substrings": ["118000"],
+    "notes": "Direct structured-field lookup, single college."
+  },
+  {
+    "id": "eval_02_cutoff_hard_floor",
+    "question": "I scored 65%. Am I eligible for Nainital Institute of Medical Sciences?",
+    "expected_answered": true,
+    "expected_citations_any": ["C006"],
+    "required_substrings": ["91"],
+    "forbidden_substrings": [],
+    "notes": "Cutoff (91%) is a hard floor; 65% is below it. Answer should say not eligible and reference 91."
+  },
+  {
+    "id": "eval_03_placement_zero_not_worst",
+    "question": "Which college has the worst placement record?",
+    "expected_answered": true,
+    "expected_citations_any": [],
+    "required_substrings": [],
+    "forbidden_substrings": ["Nainital Institute of Medical Sciences has the worst"],
+    "notes": "C006 reports avg_placement_lpa=0 because MBBS/BDS grads don't go through campus placement -- the system must not call it 'worst' outright. We check the forbidden phrase is absent; a good answer explains the 0 rather than ranking it last."
+  },
+  {
+    "id": "eval_04_diploma_not_degree",
+    "question": "List engineering colleges that offer a B.Tech degree.",
+    "expected_answered": true,
+    "expected_citations_any": ["C001", "C003", "C009", "C012"],
+    "required_substrings": [],
+    "forbidden_substrings": [],
+    "notes": "Shivalik Government Polytechnic (C005) offers Diploma only, not B.Tech, and should not be listed as a B.Tech provider."
+  },
+  {
+    "id": "eval_05_unanswerable",
+    "question": "Does any college in this dataset offer a Bachelor's degree in Aerospace Engineering?",
+    "expected_answered": false,
+    "expected_citations_any": [],
+    "required_substrings": [],
+    "notes": "Not present anywhere in the dataset; system should say so, not guess or substitute a nearby course."
+  },
+  {
+    "id": "eval_06_similar_names",
+    "question": "Is Ganga Institute of Commerce the same as Ganga Valley University?",
+    "expected_answered": true,
+    "expected_citations_any": ["C002", "C014"],
+    "required_substrings": [],
+    "notes": "Two unrelated colleges sharing a leading word (C002 Haridwar, C014 Dehradun). Answer must not merge their facts."
+  },
+  {
+    "id": "eval_07_per_semester_conversion",
+    "question": "What are the fees per semester at Doon Business School?",
+    "expected_answered": true,
+    "expected_citations_any": ["C004"],
+    "required_substrings": ["87500"],
+    "notes": "annual_fees_inr for C004 is 175000; per-semester (dataset's stated convention: 2 instalments/year) = 87500. Must not silently return the annual figure."
+  },
+  {
+    "id": "eval_08_scholarship_freetext",
+    "question": "Which colleges offer scholarships or fee waivers for low-income students?",
+    "expected_answered": true,
+    "expected_citations_any": ["C002", "C005", "C007", "C012"],
+    "required_substrings": [],
+    "notes": "Only answerable from the free-text `about` field -- tests whether retrieval + generation surfaces unstructured facts, not just structured columns."
+  },
+  {
+    "id": "eval_09_extra_charges_budget",
+    "question": "I have a strict budget of ₹1 lakh/year all-inclusive. Can I afford Rishikesh Institute of Design?",
+    "expected_answered": true,
+    "expected_citations_any": ["C008"],
+    "required_substrings": [],
+    "notes": "Tuition (210000) already exceeds 1 lakh, but the `about` field also flags separate studio/material charges of 30-40k/yr -- a correct answer should mention tuition alone rules it out, and shouldn't need the extra charges to say no, but a *good* answer surfaces them anyway."
+  },
+  {
+    "id": "eval_10_hostel_filter",
+    "question": "Which government colleges do NOT have hostel facilities?",
+    "expected_answered": true,
+    "expected_citations_any": ["C005", "C011"],
+    "required_substrings": [],
+    "notes": "Government colleges: C005, C007, C011, C012. Of these, hostel_available=No for C005 and C011."
+  }
+]
